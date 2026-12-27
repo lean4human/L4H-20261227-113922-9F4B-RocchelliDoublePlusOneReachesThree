@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "starting at n",
+      "id": "input",
+      "lean_fragment": "∀ n : ℕ, 0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "gpf(2*x+1)",
+      "id": "factor",
+      "lean_fragment": "(Nat.primeFactors (2 * x + 1)).sup id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number of iterations",
+      "id": "iteration",
+      "lean_fragment": "rocchelliStep^[t] n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number of iterations",
+      "id": "nonnegative",
+      "lean_fragment": "∃ t : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "until the value 3 is reached",
+      "id": "target",
+      "lean_fragment": "rocchelliStep^[t] n = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is never equal to -1",
+      "id": "never",
+      "lean_fragment": "∃ t : ℕ, rocchelliStep^[t] n = 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2fa66a0af150a413576ebc0b47d7eb85123d8ccf",
+  "reading": {
+    "en": {
+      "contribution": "Every positive input goes to a prime in one step. The question is whether any orbit can avoid three forever, even one that visits arbitrarily large primes.",
+      "credit": "Sébastien Palcoux asked in July 2017 whether every prime reaches the cycle containing three. Johannes M.V.A. Koelman posed the prime version in OEIS A380609 in January 2025. Alain Rocchelli gave the equivalent question for all positive starts in A391269 in December 2025. Michael S. Branicky supplied the table. N. J. A. Sloane recorded the orbit from one in A287865 in June 2017, citing Oskars Rieksts.",
+      "motivation": "Starting at two gives four consecutive increases. At forty-seven the next value drops to nineteen, and the orbit soon reaches three. Can some starting value escape this fate?",
+      "statement": "Does every positive integer $n$ admit a nonnegative integer $j$ for which $x_j=3$? Equivalently, is $a(n)$ never $-1$?",
+      "title": "Does iterating the greatest prime factor of twice a number plus one always reach three"
+    },
+    "zh": {
+      "contribution": "任一正整数走一步就得到素数。问题是有没有轨道能一直避开三，包括那些可能经过任意大素数的轨道。",
+      "credit": "Sébastien Palcoux 在 2017 年 7 月问，每个素数出发的轨道是否都会进入包含三的循环。Johannes M.V.A. Koelman 于 2025 年 1 月在 OEIS A380609 中提出素数起点的版本。Alain Rocchelli 于同年 12 月在 A391269 中给出以任意正整数为起点的等价表述。Michael S. Branicky 提供了数表。N. J. A. Sloane 于 2017 年 6 月在 A287865 中记录了从一出发的轨道，并注明线索来自 Oskars Rieksts。",
+      "motivation": "从二出发，前四步连续增大。到四十七时，下一步降到十九，很快就遇到了三。是否存在永远遇不到三的起点？",
+      "statement": "对每个正整数 $n$，是否都存在非负整数 $j$ 使得 $x_j=3$？等价地，$a(n)$ 是否永远不会取值 $-1$？",
+      "title": "反复取一个数的两倍加一的最大素因数，是否总能到达三"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-113922-9F4B-RocchelliDoublePlusOneReachesThree",
+  "review_scope": {
+    "boundary_cases": "The offset is one. Zero iterations are allowed, as required for the starting value three. Every step has a prime divisor because its argument is at least three. No upper bound on the number of steps or periodicity hypothesis is imposed.",
+    "correspondence": {
+      "conclusion": "For every positive initial value, some nonnegative iterate equals three.",
+      "correspondence": "The supremum of the nonempty finite set of prime factors is its greatest element. Function iteration at index zero returns the starting value. Saying that some iterate is three is equivalent to the existence of a first such time by well ordering, so the sentinel is never needed precisely under the stated conclusion.",
+      "definitions": "Positive natural inputs, nonnegative iteration indices and the maximum of the prime divisors of twice each current input plus one.",
+      "hypotheses": "For $m\\ge2$, write $P(m)$ for the greatest prime divisor of $m$. Starting with a positive integer $n$, set\n\n$$x_0=n,\\qquad x_{j+1}=P(2x_j+1)\\quad(j\\ge0).$$\n\nWrite $a(n)$ for the least $j\\ge0$ with $x_j=3$, and set $a(n)=-1$ if no such $j$ exists.",
+      "reviewer": "site-review-jpaqRxquBqogvglAE38ExIb0FCDjRP3DanyOqrFASxo",
+      "scope": "The offset is one. Zero iterations are allowed, as required for the starting value three. Every step has a prime divisor because its argument is at least three. No upper bound on the number of steps or periodicity hypothesis is imposed.",
+      "source_statement": "Does every positive integer $n$ admit a nonnegative integer $j$ for which $x_j=3$? Equivalently, is $a(n)$ never $-1$?"
+    },
+    "dependencies": "Natural prime factors, supremum of a finite set of natural numbers and iteration of a function.",
+    "domains": "Positive natural inputs, nonnegative iteration indices and the maximum of the prime divisors of twice each current input plus one.",
+    "nonvacuity": "The starting value one goes to three in a single step. Two reaches three in seven steps. The starting value three itself is included.",
+    "preparer": "site-publication-2fa66a0af150a413576ebc0b47d7eb85123d8ccf",
+    "reviewer": "site-review-jpaqRxquBqogvglAE38ExIb0FCDjRP3DanyOqrFASxo",
+    "source_sha256": "6d134d8e0ce85a097389df361557fc335d0cb3005a0007fdf04fc41a8fcd4ea5",
+    "target_digest": "87654614e006ee856cb35d2c1ed13225852275f6fa596a6f5545ada22ddfa853"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sébastien Palcoux",
+      "Johannes M.V.A. Koelman",
+      "Alain Rocchelli"
+    ],
+    "locator": "Alain Rocchelli, OEIS A391269, revision twelve, lines five and six, definition and conjecture on all positive starts.",
+    "path": "README.md",
+    "prior_credit": "Sébastien Palcoux asked in July 2017 whether every prime reaches the cycle containing three. Johannes M.V.A. Koelman posed the prime version in OEIS A380609 in January 2025. Alain Rocchelli gave the equivalent question for all positive starts in A391269 in December 2025. Michael S. Branicky supplied the table. N. J. A. Sloane recorded the orbit from one in A287865 in June 2017, citing Oskars Rieksts. The small values are due to minimumnz. The cycle representative bound of ehsanmok and the finite prime chain result of sashaMSU are partial results.",
+    "revision": "2fa66a0af150a413576ebc0b47d7eb85123d8ccf",
+    "sha256": "6d134d8e0ce85a097389df361557fc335d0cb3005a0007fdf04fc41a8fcd4ea5"
+  },
+  "source_digest": "6d134d8e0ce85a097389df361557fc335d0cb3005a0007fdf04fc41a8fcd4ea5",
+  "sources": {
+    "README.md": {
+      "sha256": "6d134d8e0ce85a097389df361557fc335d0cb3005a0007fdf04fc41a8fcd4ea5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.PrimeFin\nimport Mathlib.Logic.Function.Iterate\n\ndef rocchelliStep (x : ℕ) : ℕ :=\n  (Nat.primeFactors (2 * x + 1)).sup id\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∃ t : ℕ, rocchelliStep^[t] n = 3\n",
+    "state": "preparing",
+    "target_digest": "87654614e006ee856cb35d2c1ed13225852275f6fa596a6f5545ada22ddfa853"
+  },
+  "target_id": "proposition"
+}
