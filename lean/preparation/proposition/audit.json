@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is excluded by the source offset, but the start three is allowed.",
+      "clause": "input",
+      "conclusion": "For every allowed start, at least one time leads to the value three.",
+      "definitions": "The natural-number start determines the zeroth state of the repeated transformation.",
+      "dependencies": "The Lean natural numbers encode the positive integer source domain by a strict inequality.",
+      "hypotheses": "The positive-start hypothesis is required and is applied to every natural number under the quantifier.",
+      "nonvacuity": "One, two and three all satisfy the start condition and have verified hits.",
+      "quantifiers": "The start is universally quantified over natural numbers with a strict lower bound of zero.",
+      "scope_and_credit": "This is Rocchelli's all-positive version of the corresponding prime-start question of Koelman.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At state one the argument is three, and at state forty-seven it is ninety-five.",
+      "clause": "factor",
+      "conclusion": "The next state is precisely the largest prime dividing twice the current state plus one.",
+      "definitions": "The maximum of the finite set of prime divisors implements greatest prime factor.",
+      "dependencies": "Mathlib natural-number prime factors and the finite supremum interpret the source operation.",
+      "hypotheses": "Twice a positive state plus one is at least three, so this finite set is nonempty.",
+      "nonvacuity": "Ninety-five has prime factors five and nineteen, so the resulting state is nineteen.",
+      "quantifiers": "The transformation is fixed for each state along every allowed starting orbit.",
+      "scope_and_credit": "The update is specified at line five and used in each orbit reproduced in the edition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the function returns its original input without using a transformation.",
+      "clause": "iteration",
+      "conclusion": "The iterated value at the chosen index is three.",
+      "definitions": "Function iteration begins at the input and applies the same fixed update at each step.",
+      "dependencies": "The function iterate operation supplies the recursive composition in the source trajectories.",
+      "hypotheses": "Positivity is preserved by the update since every selected prime factor is at least two.",
+      "nonvacuity": "The orbit from two gives seven transitions before its first visit to three.",
+      "quantifiers": "One natural-number iterate is chosen for every positive starting value independently.",
+      "scope_and_credit": "Rocchelli counts applications from the start in the line-five definition and examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness zero is necessary to express the documented first visit for the start three.",
+      "clause": "nonnegative",
+      "conclusion": "A time exists for each permitted start, with no uniform bound asserted.",
+      "definitions": "The time is a count of consecutive applications starting with zero applications.",
+      "dependencies": "The natural-number iteration index includes zero and supports taking a least hit.",
+      "hypotheses": "The source start is positive, while the number of applications is only required to be nonnegative.",
+      "nonvacuity": "The printed value for start three is zero and that for start one is one.",
+      "quantifiers": "The existential witness ranges over all natural numbers, with no finite cap.",
+      "scope_and_credit": "The line-twelve example checks the counting convention for Rocchelli's definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value seven occurs immediately after three if iteration is continued beyond the hit.",
+      "clause": "target",
+      "conclusion": "The conclusion is a visit to three, including the initial state when it already equals three.",
+      "definitions": "The checked predicate is literal equality of the iterated value to the natural number three.",
+      "dependencies": "The exact Lean formulation uses the fixed transformation and equality on natural numbers.",
+      "hypotheses": "There is no assumed eventual periodicity or assumption about how the orbit reaches three.",
+      "nonvacuity": "The verified trajectory from two includes three, and its earlier states are distinct from three.",
+      "quantifiers": "For each positive input there exists a natural index at which the equality holds.",
+      "scope_and_credit": "The terminal value is explicitly three in Rocchelli's line-five definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty hit set gives the sentinel, whereas the hit set for start three contains zero.",
+      "clause": "never",
+      "conclusion": "Existence of any hit is equivalent to the source value differing from minus one.",
+      "definitions": "Minus one denotes an empty set of hitting indices, and otherwise the least index defines the value.",
+      "dependencies": "Well ordering converts a witness to existence of a first witness without a decidability assumption.",
+      "hypotheses": "The equivalence uses the definition of the sentinel and well ordering of natural indices.",
+      "nonvacuity": "Every one of the eighty-three printed values has a verified natural hitting index.",
+      "quantifiers": "The nonfailure assertion applies to every positive starting integer, as does the Lean target.",
+      "scope_and_credit": "Line six is Rocchelli's conjecture; the finite table and partial reductions do not settle it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f5f747da8a6c3b15d5e58c8eb717be3e6ece91172426d03cc160f62d76e7e7fe",
+  "repository": "lean4human/L4H-20261227-113922-9F4B-RocchelliDoublePlusOneReachesThree",
+  "reviewer_operation": "site-review-jpaqRxquBqogvglAE38ExIb0FCDjRP3DanyOqrFASxo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The contiguous statement at lines five and six supplies the positive starting domain, the greatest-prime-factor update, the first hitting time and the minus-one sentinel. The target expresses the equivalent existence of a nonnegative hitting index, and the supplied initial list is finite checking evidence only.",
+  "source_digest": "6d134d8e0ce85a097389df361557fc335d0cb3005a0007fdf04fc41a8fcd4ea5",
+  "target_id": "proposition"
+}
