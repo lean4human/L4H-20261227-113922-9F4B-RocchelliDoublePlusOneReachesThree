@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-113922-9F4B-RocchelliDoublePlusOneReachesThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "87654614e006ee856cb35d2c1ed13225852275f6fa596a6f5545ada22ddfa853",
+      "source": {
+        "revision": "2fa66a0af150a413576ebc0b47d7eb85123d8ccf",
+        "path": "README.md",
+        "sha256": "6d134d8e0ce85a097389df361557fc335d0cb3005a0007fdf04fc41a8fcd4ea5",
+        "authors": [
+          "Sébastien Palcoux",
+          "Johannes M.V.A. Koelman",
+          "Alain Rocchelli"
+        ],
+        "locator": "Alain Rocchelli, OEIS A391269, revision twelve, lines five and six, definition and conjecture on all positive starts.",
+        "prior_credit": "Sébastien Palcoux asked in July 2017 whether every prime reaches the cycle containing three. Johannes M.V.A. Koelman posed the prime version in OEIS A380609 in January 2025. Alain Rocchelli gave the equivalent question for all positive starts in A391269 in December 2025. Michael S. Branicky supplied the table. N. J. A. Sloane recorded the orbit from one in A287865 in June 2017, citing Oskars Rieksts. The small values are due to minimumnz. The cycle representative bound of ehsanmok and the finite prime chain result of sashaMSU are partial results."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every positive integer $n$ admit a nonnegative integer $j$ for which $x_j=3$? Equivalently, is $a(n)$ never $-1$?",
+          "title": "Does iterating the greatest prime factor of twice a number plus one always reach three",
+          "value": "Every positive input goes to a prime in one step. The question is whether any orbit can avoid three forever, even one that visits arbitrarily large primes."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，是否都存在非负整数 $j$ 使得 $x_j=3$？等价地，$a(n)$ 是否永远不会取值 $-1$？",
+          "title": "反复取一个数的两倍加一的最大素因数，是否总能到达三",
+          "value": "任一正整数走一步就得到素数。问题是有没有轨道能一直避开三，包括那些可能经过任意大素数的轨道。"
+        }
+      }
+    }
+  }
 }
